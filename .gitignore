@@ -1,0 +1,14 @@
+# Local runtime config
+firebase-export.config.json
+
+# Generated metadata output
+firebase-export-metadata.json
+
+# Firebase Auth export artifacts
+accounts.json
+config.json
+auth_export/
+
+# Firestore export artifacts
+firestore_export/
+firestore-backups/

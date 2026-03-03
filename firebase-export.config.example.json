@@ -1,0 +1,17 @@
+{
+  "ProjectId": "your-gcp-project-id",
+  "FirestoreExport": {
+    "Bucket": "your-backup-bucket",
+    "ExportPrefix": "firestore-nightly",
+    "OutputDir": ".\\firestore_export",
+    "CollectionIds": [
+      "users",
+      "orders"
+    ],
+    "Database": "(default)"
+  },
+  "AuthExport": {
+    "OutputDir": ".\\auth_export",
+    "AccountsFileName": "accounts.json"
+  }
+}
