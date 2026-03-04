@@ -1,3 +1,28 @@
+<#
+.SYNOPSIS
+Generates Firebase emulator metadata JSON from a template.
+
+.DESCRIPTION
+Loads `firebase-export-metadata.template.json`, updates Firestore/Auth export
+paths when provided, resolves the Firestore `*.overall_export_metadata` file,
+and writes the resulting metadata JSON file.
+
+.PARAMETER FirestoreExportPath
+Relative path (from script directory) to the Firestore export root folder.
+
+.PARAMETER AuthExportPath
+Relative path (from script directory) to the auth export folder.
+
+.PARAMETER TemplatePath
+Template metadata file path. Defaults to
+`firebase-export-metadata.template.json`.
+
+.PARAMETER OutputPath
+Generated metadata output path. Defaults to `firebase-export-metadata.json`.
+
+.EXAMPLE
+.\New-FirebaseExportMetadata.ps1 -FirestoreExportPath firestore_export -AuthExportPath auth_export
+#>
 [CmdletBinding()]
 param(
     [string]$FirestoreExportPath,

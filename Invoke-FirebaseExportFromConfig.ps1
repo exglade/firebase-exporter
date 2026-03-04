@@ -1,3 +1,18 @@
+<#
+.SYNOPSIS
+Runs Firebase Auth and Firestore export scripts from a JSON config file.
+
+.DESCRIPTION
+Loads a config file, validates required fields, and invokes
+`Export-FirebaseAuth.ps1` plus `Export-FirestoreDocuments.ps1` with mapped
+parameters.
+
+.PARAMETER ConfigPath
+Path to the JSON config file. Defaults to `./firebase-export.config.json`.
+
+.EXAMPLE
+.\Invoke-FirebaseExportFromConfig.ps1 -ConfigPath .\firebase-export.config.json
+#>
 [CmdletBinding()]
 param(
     [string]$ConfigPath = ".\firebase-export.config.json"
@@ -147,7 +162,7 @@ function Invoke-FirebaseExportFromConfig {
     $projectId = [string]$config.ProjectId
 
     $authScriptPath = Get-ScriptPath -FileName "Export-FirebaseAuth.ps1"
-    $firestoreScriptPath = Get-ScriptPath -FileName "Export-FirestoreBackup.ps1"
+    $firestoreScriptPath = Get-ScriptPath -FileName "Export-FirestoreDocuments.ps1"
 
     Invoke-AuthExportFromConfig -Config $config -ProjectId $projectId -ScriptPath $authScriptPath
     Invoke-FirestoreExportFromConfig -Config $config -ProjectId $projectId -ScriptPath $firestoreScriptPath

@@ -1,3 +1,23 @@
+<#
+.SYNOPSIS
+Exports Firebase Authentication users to a local JSON file.
+
+.DESCRIPTION
+Runs `firebase auth:export` for a target Firebase project and writes the output
+to a local folder. The script creates the output folder when it does not exist.
+
+.PARAMETER ProjectId
+Firebase project ID to export users from.
+
+.PARAMETER OutputDir
+Local directory where the auth export file is written.
+
+.PARAMETER AccountsFileName
+Output file name for exported user accounts.
+
+.EXAMPLE
+.\Export-FirebaseAuth.ps1 -ProjectId my-project -OutputDir .\auth_export -AccountsFileName accounts.json
+#>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]

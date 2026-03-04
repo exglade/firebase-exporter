@@ -1,3 +1,33 @@
+<#
+.SYNOPSIS
+Exports Firestore documents to Cloud Storage and downloads them locally.
+
+.DESCRIPTION
+Starts a managed Firestore export using `gcloud firestore export` and then
+downloads the resulting export folder to the specified local output directory.
+
+.PARAMETER ProjectId
+Firebase/Google Cloud project ID that owns the Firestore database.
+
+.PARAMETER Bucket
+Cloud Storage bucket name or `gs://` URI used to store export files.
+
+.PARAMETER ExportPrefix
+Optional export folder prefix under the bucket. If omitted, a timestamped
+prefix is generated.
+
+.PARAMETER OutputDir
+Local base folder where the downloaded export is stored.
+
+.PARAMETER CollectionIds
+Optional collection IDs to export. If omitted, all collections are exported.
+
+.PARAMETER Database
+Firestore database ID. Default is `(default)`.
+
+.EXAMPLE
+.\Export-FirestoreDocuments.ps1 -ProjectId my-project -Bucket my-backup-bucket -OutputDir .\firestore_export
+#>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]

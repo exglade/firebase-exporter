@@ -19,11 +19,24 @@ The original goal is exporting data for local Firebase emulator use. So, the def
 ```text
 .
 ├─ Export-FirebaseAuth.ps1
-├─ Export-FirestoreBackup.ps1
+├─ Export-FirestoreDocuments.ps1
+├─ Import-FirestoreDocuments.ps1
 ├─ Invoke-FirebaseExportFromConfig.ps1
 ├─ New-FirebaseExportMetadata.ps1
 ├─ firebase-export.config.example.json
 └─ firebase-export-metadata.template.json
+```
+
+## Script Help
+
+All scripts include PowerShell comment-based help. You can inspect docs directly with:
+
+```powershell
+Get-Help .\Export-FirebaseAuth.ps1 -Detailed
+Get-Help .\Export-FirestoreDocuments.ps1 -Detailed
+Get-Help .\Import-FirestoreDocuments.ps1 -Detailed
+Get-Help .\Invoke-FirebaseExportFromConfig.ps1 -Detailed
+Get-Help .\New-FirebaseExportMetadata.ps1 -Detailed
 ```
 
 ## Scripts
@@ -69,12 +82,12 @@ Important behaviors:
 - Fails when Firebase CLI returns a non-zero exit code.
 - Passwords are hashed so password won't work if you are using another environment.
 
-### `Export-FirestoreBackup.ps1`
+### `Export-FirestoreDocuments.ps1`
 
 Run Firestore managed export to GCS, then download that export locally with recursive folder structure preserved.
 
 ```powershell
-pwsh .\Export-FirestoreBackup.ps1 `
+pwsh .\Export-FirestoreDocuments.ps1 `
   -ProjectId "your-project-id" `
   -Bucket "your-backup-bucket" `
   -ExportPrefix "firestore-nightly" `
@@ -94,6 +107,29 @@ Important behaviors:
 
 - Requires `gcloud` CLI in `PATH`.
 - If `Bucket` is plain name, it is normalized to `gs://<bucket>`.
+
+### `Import-FirestoreDocuments.ps1`
+
+Import Firestore export data into a target Firestore database.
+
+```powershell
+pwsh .\Import-FirestoreDocuments.ps1 `
+  -ProjectId "your-project-id" `
+  -Source ".\firestore_export\firestore-export-20260305-003850" `
+  -Database "(default)" `
+  -UploadUri "gs://your-backup-bucket/firestore-imports"
+```
+
+| Parameter | Required | Default | Description |
+| --- | --- | --- | --- |
+| `ProjectId` | Yes | N/A | Firebase/GCP project ID. |
+| `Source` | Yes | N/A | Firestore export location (`gs://...` URI or local folder path). |
+| `Database` | Yes | N/A | Target Firestore database ID. |
+| `UploadUri` | No* | N/A | Staging GCS URI used when `Source` is a local path. |
+| `CollectionIds` | No | N/A | Optional collection IDs to import. |
+| `Async` | No | `false` | Submit import asynchronously. |
+
+- \* UploadUri is required when Source is a local folder path.
 
 ### `New-FirebaseExportMetadata.ps1`
 
